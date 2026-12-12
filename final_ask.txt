@@ -1,0 +1,19 @@
+2026-12-12 13:15:50,524 - handler - INFO - Handling message from Rohan Gupta (E012)
+2026-12-12 13:15:50,733 - google_genai.models - INFO - AFC is enabled with max remote calls: 10.
+2026-12-12 13:15:50,963 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-12-12 13:15:51,987 - google_genai.models - INFO - AFC is enabled with max remote calls: 10.
+2026-12-12 13:15:52,455 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-12-12 13:15:54,480 - google_genai.models - INFO - AFC is enabled with max remote calls: 10.
+2026-12-12 13:15:54,632 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-12-12 13:15:54,633 - gemini_client - ERROR - Gemini call failed after 3 attempts (took 3.98s): ClientError
+2026-12-12 13:15:54,645 - handler - ERROR - Gemini API error: Failed to get response from Gemini after 3 attempts
+{
+  "reply": "I apologize, but I'm having trouble connecting right now. Please try again in a moment.",
+  "steps": [
+    {
+      "kind": "ai",
+      "title": "AI call failed after 3 retries",
+      "detail": "Connection issue"
+    }
+  ]
+}

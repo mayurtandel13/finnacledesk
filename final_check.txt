@@ -1,0 +1,50 @@
+2026-12-12 13:15:59,284 - httpx2 - INFO - HTTP Request: GET http://testserver/ "HTTP/1.1 200 OK"
+2026-12-12 13:15:59,298 - main - INFO - Loaded 10 employees from CSV
+2026-12-12 13:15:59,299 - httpx2 - INFO - HTTP Request: GET http://testserver/api/employees "HTTP/1.1 200 OK"
+2026-12-12 13:15:59,311 - handler - INFO - Handling message from Rohan Gupta (E012)
+2026-12-12 13:15:59,775 - google_genai.models - INFO - AFC is enabled with max remote calls: 10.
+2026-12-12 13:16:00,360 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-12 13:16:00,380 - handler - INFO - Successfully generated reply: 63 tokens
+2026-12-12 13:16:00,380 - main - INFO - Chat request processed for Rohan Gupta
+2026-12-12 13:16:00,383 - httpx2 - INFO - HTTP Request: POST http://testserver/api/chat "HTTP/1.1 200 OK"
+2026-12-12 13:16:00,411 - google_genai.models - INFO - AFC is enabled with max remote calls: 10.
+2026-12-12 13:16:00,923 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-12 13:16:00,928 - handler - INFO - Handling message from Test User (E012)
+2026-12-12 13:16:00,949 - google_genai.models - INFO - AFC is enabled with max remote calls: 10.
+2026-12-12 13:16:01,122 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-12-12 13:16:02,147 - google_genai.models - INFO - AFC is enabled with max remote calls: 10.
+2026-12-12 13:16:02,337 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-12-12 13:16:04,360 - google_genai.models - INFO - AFC is enabled with max remote calls: 10.
+2026-12-12 13:16:04,570 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-12-12 13:16:04,571 - gemini_client - ERROR - Gemini call failed after 3 attempts (took 3.64s): ClientError
+2026-12-12 13:16:04,582 - handler - ERROR - Gemini API error: Failed to get response from Gemini after 3 attempts
+============================================================
+FinnacleDesk Module 1 - Setup Verification
+============================================================
+
+PASS: All .env settings have values
+
+PASS: GET / returns the chat page
+
+PASS: GET /api/employees returns staff list
+
+PASS: POST /api/chat returns reply, steps, usage
+
+PASS: Gemini answers test question
+
+PASS: LangSmith tracing is configured
+
+PASS: handle() returns a reply
+
+============================================================
+
+Results: 7/7 checks passed
+Traceback (most recent call last):
+  File "c:\Users\Mayur Tandel\FinnacleDesk\check.py", line 248, in <module>
+    main()
+  File "c:\Users\Mayur Tandel\FinnacleDesk\check.py", line 240, in main
+    print("\n\u2713 All checks passed! FinnacleDesk is ready to use.")
+  File "C:\Users\Mayur Tandel\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2713' in position 2: character maps to <undefined>

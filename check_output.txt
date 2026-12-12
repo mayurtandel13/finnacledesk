@@ -1,0 +1,55 @@
+2026-12-12 13:14:34,644 - httpx2 - INFO - HTTP Request: GET http://testserver/ "HTTP/1.1 200 OK"
+2026-12-12 13:14:34,649 - main - INFO - Loaded 10 employees from CSV
+2026-12-12 13:14:34,650 - httpx2 - INFO - HTTP Request: GET http://testserver/api/employees "HTTP/1.1 200 OK"
+2026-12-12 13:14:34,653 - handler - INFO - Handling message from Rohan Gupta (E012)
+2026-12-12 13:14:34,850 - google_genai.models - INFO - AFC is enabled with max remote calls: 10.
+2026-12-12 13:14:35,027 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-12-12 13:14:36,040 - google_genai.models - INFO - AFC is enabled with max remote calls: 10.
+2026-12-12 13:14:36,188 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-12-12 13:14:38,202 - google_genai.models - INFO - AFC is enabled with max remote calls: 10.
+2026-12-12 13:14:38,339 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-12-12 13:14:38,340 - gemini_client - ERROR - Gemini call failed after 3 attempts (took 3.56s): ClientError
+2026-12-12 13:14:38,344 - handler - ERROR - Gemini API error: Failed to get response from Gemini after 3 attempts
+2026-12-12 13:14:38,344 - main - INFO - Chat request processed for Rohan Gupta
+2026-12-12 13:14:38,346 - httpx2 - INFO - HTTP Request: POST http://testserver/api/chat "HTTP/1.1 200 OK"
+2026-12-12 13:14:38,356 - google_genai.models - INFO - AFC is enabled with max remote calls: 10.
+2026-12-12 13:14:39,324 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-12 13:14:39,334 - handler - INFO - Handling message from Test User (E012)
+2026-12-12 13:14:39,343 - google_genai.models - INFO - AFC is enabled with max remote calls: 10.
+2026-12-12 13:14:39,482 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-12-12 13:14:40,493 - google_genai.models - INFO - AFC is enabled with max remote calls: 10.
+2026-12-12 13:14:40,653 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-12-12 13:14:42,666 - google_genai.models - INFO - AFC is enabled with max remote calls: 10.
+2026-12-12 13:14:42,816 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-12-12 13:14:42,817 - gemini_client - ERROR - Gemini call failed after 3 attempts (took 3.48s): ClientError
+2026-12-12 13:14:42,819 - handler - ERROR - Gemini API error: Failed to get response from Gemini after 3 attempts
+============================================================
+FinnacleDesk Module 1 - Setup Verification
+============================================================
+
+PASS: All .env settings have values
+
+PASS: GET / returns the chat page
+
+PASS: GET /api/employees returns staff list
+
+FAIL: POST /api/chat response missing 'usage'
+
+PASS: Gemini answers test question
+
+PASS: LangSmith tracing is configured
+
+PASS: handle() returns a reply
+
+============================================================
+
+Results: 6/7 checks passed
+Traceback (most recent call last):
+  File "c:\Users\Mayur Tandel\FinnacleDesk\check.py", line 248, in <module>
+    main()
+  File "c:\Users\Mayur Tandel\FinnacleDesk\check.py", line 243, in main
+    print(f"\n\u2717 {total - passed} check(s) failed. Please review the output above.")
+  File "C:\Users\Mayur Tandel\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2717' in position 2: character maps to <undefined>
