@@ -1,0 +1,49 @@
+============================================================
+Test 1: What is my meal limit?
+============================================================
+Found 5 passages:
+
+1. FIN-001 - Meals
+   Score: 0.713
+   Text preview: A meal for FinWorks staff only, during business travel or a working day spent on client work, up to ...
+
+2. FIN-011 - Over-limit items
+   Score: 0.662
+   Text preview: If an item is above its limit (FIN-001, FIN-006 or TRV-004), you choose: claim only the limit, or as...
+
+3. AUTO-001 - Routine small claims
+   Score: 0.634
+   Text preview: Approved automatically, with no person needed, when every condition below is met. If any one fails, ...
+
+4. FIN-009 - Personal expenses
+   Score: 0.630
+   Text preview: Personal shopping, entertainment, family costs and personal cafeteria food are not reimbursable....
+
+5. FIN-003 - Submission deadline
+   Score: 0.603
+   Text preview: Submit a claim within 30 calendar days of the expense. For example, an expense on 1 December can be ...
+ERROR: 'charmap' codec can't encode character '\u2713' in position 2: character maps to <undefined>
+
+============================================================
+Test 2: found_rule_ids() filtering
+============================================================
+Reply: Per FIN-099 and FIN-001, meals are covered. See also FIN-001 again.
+Found in search: FIN-001, FIN-003
+Filtered IDs: ['FIN-001']
+Traceback (most recent call last):
+  File "c:\Users\Mayur Tandel\FinnacleDesk\test_search_directly.py", line 25, in <module>
+    print("\n\u2713 FIN-001 found in top 3 results!")
+  File "C:\Users\Mayur Tandel\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2713' in position 2: character maps to <undefined>
+Traceback (most recent call last):
+  File "c:\Users\Mayur Tandel\FinnacleDesk\test_search_directly.py", line 47, in <module>
+    print("\u2713 Correctly filtered out FIN-099 and deduplicated FIN-001!")
+  File "C:\Users\Mayur Tandel\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2713' in position 0: character maps to <undefined>
+
+
+Exit code: 1
