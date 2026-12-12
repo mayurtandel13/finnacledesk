@@ -36,10 +36,10 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1.Module 1 : the application consister the page that response the input that we send through the chat box. only that part we walkthrough  in the first module.
-2.
-3.
+2.Module 2 :   we verify the answer by checking the md files and all that are given by the ai agent when  he done task and we also manually check the working the code.
+3.Module 2 : The should do not touch the env file .
 4. Module 1 :It send the empty text or rate code
 5.Module 1: It  call the gemini api key in the module to show the output.
-6.
+6.Module 1 :  The hand bhook reasearch search
 7.Module 1:  I dont knnow the cost of the one answer but the starting api calll that are free for the certain number of the api call and the resposive is quite fast.
 8.Module 1:we are bulding that we have the unfinish code that we compplte using the kero softweere  and we call the gemini api key that show the output of the question that we send.
