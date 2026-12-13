@@ -1,0 +1,31 @@
+﻿{
+  "reply": "I read this receipt:\n\n- **Vendor:** UDUPI CORNER\n- **Date:** 2026-12-08\n- **Total:** ₹1,800\n\nPlease confirm these values. Choose **Yes, file it** to file the claim, or **Cancel**. To correct a value, type it, for example \"total 1240\", \"date 2026-12-07\" or \"vendor Cafe Aroma\".",
+  "steps": [
+    {
+      "kind": "check",
+      "title": "Checked the image type",
+      "detail": "image/png"
+    },
+    {
+      "kind": "ai",
+      "title": "Read the receipt (Gemini)",
+      "seconds": 10.77,
+      "tokens": 1536
+    },
+    {
+      "kind": "check",
+      "title": "Kept your claim waiting for confirmation"
+    }
+  ],
+  "usage": {
+    "ai_calls": 1,
+    "input_tokens": 1358,
+    "output_tokens": 178,
+    "total_tokens": 1536,
+    "seconds": 10.77
+  },
+  "choices": [
+    "Yes, file it",
+    "Cancel"
+  ]
+}
