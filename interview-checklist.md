@@ -44,12 +44,20 @@ Module 3b :The agent is a LangGraph StateGraph with two nodes  and a routing edg
 3.Module 2 : The should do not touch the env file .
 Module 3a :The tool can't show another employee's claims. Enforced by reading asker_id from ctx.request_context.meta  and filtering the CSV to match only that ID.
 Module 3b :he agent can't ask about other employees' claims or exceed 4 AI calls. Enforced by: (1) guard.py regex check before any AI call returns refusal, (2) routing edge checks ai_calls < MAX_AI_CALLS.
+Module 4 : he agent cannot make AI calls, read files, query databases, or check the system clock inside decide_claim(). This is enforced by passing all needed data as function arguments, making the function pure and testable.
 
 4. Module 1 :It send the empty text or rate code
+
 5.Module 1: It  call the gemini api key in the module to show the output.
 Module 3a :The tool's description goes to the model, listing all 9 fields  Yes - the model needs to know what data the tool returns to formulate useful answers. The asker_id never goes to the model
+
 6.Module 1 :  The hand bhook reasearch search
 Module 3b :LangGraph's StateGraph with TypedDict for state. Why: State changes only in nodes  per LangGraph's design. The state tracks conversation , steps , and counters that persist across the loop until routing ends it.
+Module 4 : A set of (normalized_vendor, expense_date) tuples built once from earlier_claims. This makes duplicate detection O(1) lookup instead of O(n), and ensures consistent vendor matching by normalizing case and whitespace.
+
 
 7.Module 1:  I dont knnow the cost of the one answer but the starting api calll that are free for the certain number of the api call and the resposive is quite fast.
+Module 4 : One answer costs approximately 18-50 tokens and 2-3 seconds (from test results). Module 4's decide_claim() has zero cost and near-instant response because it's pure Python code with no AI calls.
+
 8.Module 1:we are bulding that we have the unfinish code that we compplte using the kero softweere  and we call the gemini api key that show the output of the question that we send.
+Module 4:Built decide_claim() with three rules (FIN-001 meal limit, FIN-003 deadline, FIN-008 duplicates) in pure Python. Given: claim_decision.py, receipt flow, tests. Followed G.U.I.D.E. workflow; wrote all requirements, plans, and code per the classroom method.
