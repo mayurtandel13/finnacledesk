@@ -37,13 +37,19 @@ For each question, write two or three sentences in your own words, with one real
 
 1.Module 1 : the application consister the page that response the input that we send through the chat box. only that part we walkthrough  in the first module.
 Module 3a : e MCP server has a tool get_my_expense_claims that reads CSV files and returns JSON. It takes no inputs - the asker comes from meta, not the model.
+Module 3b :The agent is a LangGraph StateGraph with two nodes  and a routing edge. The guard uses regex to detect employee IDs before any AI call.
+
 2.Module 2 :   we verify the answer by checking the md files and all that are given by the ai agent when  he done task and we also manually check the working the code.
+
 3.Module 2 : The should do not touch the env file .
 Module 3a :The tool can't show another employee's claims. Enforced by reading asker_id from ctx.request_context.meta  and filtering the CSV to match only that ID.
+Module 3b :he agent can't ask about other employees' claims or exceed 4 AI calls. Enforced by: (1) guard.py regex check before any AI call returns refusal, (2) routing edge checks ai_calls < MAX_AI_CALLS.
+
 4. Module 1 :It send the empty text or rate code
 5.Module 1: It  call the gemini api key in the module to show the output.
 Module 3a :The tool's description goes to the model, listing all 9 fields  Yes - the model needs to know what data the tool returns to formulate useful answers. The asker_id never goes to the model
 6.Module 1 :  The hand bhook reasearch search
-Module 3b :
+Module 3b :LangGraph's StateGraph with TypedDict for state. Why: State changes only in nodes  per LangGraph's design. The state tracks conversation , steps , and counters that persist across the loop until routing ends it.
+
 7.Module 1:  I dont knnow the cost of the one answer but the starting api calll that are free for the certain number of the api call and the resposive is quite fast.
 8.Module 1:we are bulding that we have the unfinish code that we compplte using the kero softweere  and we call the gemini api key that show the output of the question that we send.
