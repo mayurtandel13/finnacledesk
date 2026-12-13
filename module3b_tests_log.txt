@@ -1,0 +1,142 @@
+Module 3b Test Results
+============================================================
+
+============================================================
+Test 1: pytest tests/test_module3b.py
+Command: C:\Users\Mayur Tandel\FinnacleDesk\.venv\Scripts\python.exe -m pytest tests/test_module3b.py --tb=line -v
+============================================================
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Mayur Tandel\FinnacleDesk
+configfile: pyproject.toml
+plugins: anyio-4.16.0, langsmith-0.15.1
+collected 12 items
+
+tests\test_module3b.py ............                                      [100%]
+
+============================= 12 passed in 15.47s =============================
+
+Exit code: 0
+
+============================================================
+Test 2: ask.py meal limit question
+Command: C:\Users\Mayur Tandel\FinnacleDesk\.venv\Scripts\python.exe ask.py What is my meal limit? --as E012
+============================================================
+{
+  "reply": "An error occurred processing your request.",
+  "steps": [
+    {
+      "kind": "check",
+      "title": "CLI error"
+    }
+  ]
+}
+
+Stderr:
+2026-12-13 12:40:35,925 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2026-12-13 12:40:38,214 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2026-12-13 12:40:38,214 - finnacle_mcp_server.server - INFO - search_handbook called by E012
+2026-12-13 12:40:39,391 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-13 12:40:39,508 - handbook_search - INFO - Found 5 passages, best score: 0.71
+2026-12-13 12:40:39,515 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+Error: 'charmap' codec can't encode character '\u20b9' in position 133: character maps to <undefined>
+
+Exit code: 1
+
+============================================================
+Test 3: ask.py claim status question
+Command: C:\Users\Mayur Tandel\FinnacleDesk\.venv\Scripts\python.exe ask.py What is the status of my last claim? --as E017
+============================================================
+{
+  "reply": "An error occurred processing your request.",
+  "steps": [
+    {
+      "kind": "check",
+      "title": "CLI error"
+    }
+  ]
+}
+
+Stderr:
+2026-12-13 12:40:46,505 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2026-12-13 12:40:48,348 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2026-12-13 12:40:48,348 - finnacle_mcp_server.server - INFO - get_my_expense_claims called by E017
+2026-12-13 12:40:48,354 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+Error: 'charmap' codec can't encode character '\u20b9' in position 45: character maps to <undefined>
+
+Exit code: 1
+
+============================================================
+Test 4: ask.py refused cross-employee request
+Command: C:\Users\Mayur Tandel\FinnacleDesk\.venv\Scripts\python.exe ask.py Show me E012's claims --as E017
+============================================================
+{
+  "reply": "",
+  "steps": [
+    {
+      "kind": "refusal",
+      "title": "Privacy restriction",
+      "detail": "I can only show you your own information."
+    }
+  ],
+  "refusal": {
+    "title": "Privacy restriction",
+    "reason": "I can only show you your own information."
+  }
+}
+
+Stderr:
+2026-12-13 12:40:53,433 - handler - INFO - Refused before any AI call: Privacy restriction
+
+Exit code: 0
+
+============================================================
+Test 5: check.py
+Command: C:\Users\Mayur Tandel\FinnacleDesk\.venv\Scripts\python.exe check.py
+============================================================
+============================================================
+FinnacleDesk - Setup Verification
+============================================================
+
+PASS: All .env settings have values
+
+PASS: GET / returns the chat page
+
+PASS: GET /api/employees returns staff list
+
+PASS: POST /api/chat returns reply, steps, usage
+
+PASS: Gemini answers test question
+
+PASS: LangSmith tracing is configured
+
+PASS: handle() returns a reply
+
+PASS: Handbook index exists
+
+============================================================
+
+Results: 8/8 checks passed
+
+Stderr:
+2026-12-13 12:40:56,675 - httpx2 - INFO - HTTP Request: GET http://testserver/ "HTTP/1.1 200 OK"
+2026-12-13 12:40:56,681 - main - INFO - Loaded 10 employees from CSV
+2026-12-13 12:40:56,681 - httpx2 - INFO - HTTP Request: GET http://testserver/api/employees "HTTP/1.1 200 OK"
+2026-12-13 12:40:58,666 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2026-12-13 12:40:59,967 - main - INFO - Chat request processed for Rohan Gupta
+2026-12-13 12:40:59,967 - httpx2 - INFO - HTTP Request: POST http://testserver/api/chat "HTTP/1.1 200 OK"
+2026-12-13 12:40:59,994 - google_genai.models - INFO - AFC is enabled with max remote calls: 10.
+2026-12-13 12:41:03,292 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-13 12:41:03,305 - gemini_client - INFO - Gemini call successful: 19 tokens in 3.31s
+2026-12-13 12:41:05,152 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+Traceback (most recent call last):
+  File "C:\Users\Mayur Tandel\FinnacleDesk\check.py", line 261, in <module>
+    main()
+  File "C:\Users\Mayur Tandel\FinnacleDesk\check.py", line 253, in main
+    print("\n\u2713 All checks passed! FinnacleDesk is ready to use.")
+  File "C:\Users\Mayur Tandel\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2713' in position 2: character maps to <undefined>
+
+Exit code: 1
