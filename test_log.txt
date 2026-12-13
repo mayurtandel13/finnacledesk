@@ -1,0 +1,9 @@
+Testing get_my_expense_claims tool...
+✓ Tool exists
+✓ E017 sees only EXP-0033: ['EXP-0033']
+✓ E012 sees claims newest first: ['EXP-0031', 'EXP-0027']
+✓ All required fields present
+  Sample claim: {'claim_id': 'EXP-0031', 'employee_id': 'E012', 'expense_date': '2026-12-02', 'vendor': 'Cafe Aroma', 'category': 'meal', 'amount': 1840, 'status': 'approved', 'decided_by': 'AUTO-001', 'submitted_on': '2026-12-02'}
+✓ Unknown employee gets empty list
+
+✓ All tests passed!

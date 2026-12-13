@@ -1,8 +1,14 @@
 # G.U.I.D.E. State - Module 3a
 
-**Current Stage:** Finish
+**Current Stage:** Complete
 
-**Stages Done:** Start, Requirements, Execution Plan, Code Generation Plan, Code and Test Run
+**Stages Done:** Start, Requirements, Execution Plan, Code Generation Plan, Code and Test Run, Finish
+
+---
+
+## Module 3a Complete
+
+The `get_my_expense_claims` tool is implemented, tested, and committed. The tool enforces the critical security rule: an employee can never see another person's claims. The asker's identity comes from the system's metadata, not from the AI model's arguments.
 
 ---
 
