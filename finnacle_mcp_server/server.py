@@ -8,7 +8,6 @@ so write the description for the model: what the tool returns, and in what forma
 import csv
 import json
 import logging
-from pathlib import Path
 from typing import Annotated
 
 from dotenv import load_dotenv
@@ -55,50 +54,35 @@ def search_handbook(
 
 # Module 3a: add the get_my_expense_claims tool below this line.
 
+CLAIMS_FILE = handbook_search.PROJECT_FOLDER / "data" / "expense_claims.csv"
 
-class GetMyExpenseClaimsInput(BaseModel):
-    """The checked input of get_my_expense_claims. No fields: the model can't name an employee."""
-    pass
+
+class NoInput(BaseModel):
+    """get_my_expense_claims takes no input: the model must have no way to name an employee."""
+    model_config = {"extra": "forbid"}
 
 
 @mcp.tool()
 def get_my_expense_claims(ctx: Context) -> str:
     """Get the expense claims of the employee who is asking.
 
-    Takes no input. The employee is identified by the system, never by the AI model.
-    Returns: a JSON list of expense claims for this employee only, sorted newest first by expense_date.
-    Each claim has these fields:
-    - claim_id: the claim's ID, like EXP-0033
-    - employee_id: who filed the claim
-    - expense_date: when the expense happened, in YYYY-MM-DD format
-    - vendor: where the money was spent
-    - category: the type of expense (meal, local_conveyance, client_entertainment, etc.)
-    - amount: the amount in rupees, as a number (for example 4200, not "4200")
-    - status: approved, pending, or rejected
-    - decided_by: who approved or rejected (may be empty for pending claims)
-    - submitted_on: when the claim was submitted, in YYYY-MM-DD format
+    Input: none. Pass an empty object. The desk supplies who is asking; never pass an employee ID.
+    Returns: a JSON list of that employee's claims, newest expense_date first (an empty list if
+    there are none). Each claim has claim_id (for example EXP-0033), employee_id, expense_date
+    (YYYY-MM-DD), vendor, category, amount (in rupees), status (for example pending or approved),
+    decided_by, and submitted_on (YYYY-MM-DD).
     """
     asker_id = asker_id_from(ctx)
-    if not asker_id:
-        raise ValueError("Cannot determine who is asking. The request must include asker_id in meta.")
-    
     logger.info("get_my_expense_claims called by %s", asker_id)
-    
-    # Read the expense claims CSV
-    claims_path = Path(__file__).parent.parent / "data" / "expense_claims.csv"
-    with open(claims_path, encoding='utf-8') as f:
-        reader = csv.DictReader(f)
-        all_claims = list(reader)
-    
-    # Filter to only this employee's claims
-    my_claims = [claim for claim in all_claims if claim["employee_id"] == asker_id]
-    
-    # Sort by expense_date, newest first
-    my_claims.sort(key=lambda c: c["expense_date"], reverse=True)
-    
-    # Convert amount from string to number
-    for claim in my_claims:
-        claim["amount"] = int(claim["amount"]) if claim["amount"] else 0
-    
-    return json.dumps(my_claims, ensure_ascii=False)
+    if not asker_id:
+        raise ValueError("No asker in the request's _meta: the desk must send asker_id.")
+    NoInput()
 
+    with open(CLAIMS_FILE, encoding="utf-8", newline="") as f:
+        claims = [
+            {**row, "amount": float(row["amount"])}
+            for row in csv.DictReader(f)
+            if row["employee_id"] == asker_id
+        ]
+    claims.sort(key=lambda c: c["expense_date"], reverse=True)
+    return json.dumps(claims, ensure_ascii=False)
