@@ -38,8 +38,10 @@ For each question, write two or three sentences in your own words, with one real
 1.Module 1 : the application consister the page that response the input that we send through the chat box. only that part we walkthrough  in the first module.
 Module 3a : e MCP server has a tool get_my_expense_claims that reads CSV files and returns JSON. It takes no inputs - the asker comes from meta, not the model.
 Module 3b :The agent is a LangGraph StateGraph with two nodes  and a routing edge. The guard uses regex to detect employee IDs before any AI call.
+Module 6:hat page → handler() → Gemini (RAG for handbook), claims database (rule checks), approvals (manager review)—each part handles one concern: AI interpretation, business rules, and human judgment.
 
 2.Module 2 :   we verify the answer by checking the md files and all that are given by the ai agent when  he done task and we also manually check the working the code.
+Module 6 :The eval suite runs 14 cases in replay mode checking the AI cites correct rule IDs, refuses off-topic questions, catches adversarial inputs like the poisoned receipt, and maintains 0% hallucination rate.
 
 3.
 Module 3a :The tool can't show another employee's claims. Enforced by reading asker_id from ctx.request_context.meta  and filtering the CSV to match only that ID.
@@ -61,6 +63,7 @@ Module 5 :A set of (normalized_vendor, expense_date) tuples for duplicate detect
 
 7.Module 1:  I dont knnow the cost of the one answer but the starting api calll that are free for the certain number of the api call and the resposive is quite fast.
 Module 4 : One answer costs approximately 18-50 tokens and 2-3 seconds (from test results). Module 4's decide_claim() has zero cost and near-instant response because it's pure Python code with no AI calls.
+Module 6:From the eval report: ~$0.0005-$0.001 per answer (median 1,500 input / 170 output tokens) with median 3.73s latency; receipts need 2-3 AI calls so cost more.
 
 8.Module 1:we are bulding that we have the unfinish code that we compplte using the kero softweere  and we call the gemini api key that show the output of the question that we send.
 Module 2 :  Built RAG to search the finance handbook and send relevant sections to Gemini with the question, so answers cite real policy instead of making things up. Followed G.U.I.D.E. to write requirements then implement search and citations.
@@ -68,3 +71,4 @@ Module 3a:uilt receipt reader using Gemini Vision to extract vendor, date, amoun
 Module 3b :Built confirm-correct-cancel flow so employees review what Gemini read and approve before filing. Followed G.U.I.D.E. to build receipt_flow.py and claims_store.py for the three-step process with waiting claims in the database.
 Module 4:Built decide_claim() with three rules (FIN-001 meal limit, FIN-003 deadline, FIN-008 duplicates) in pure Python. Given: claim_decision.py, receipt flow, tests. Followed G.U.I.D.E. workflow; wrote all requirements, plans, and code per the classroom method.
 Module 5 :Built four functions in links.py: sign() for HMAC-SHA256 signatures, make_token() to create unforgeable links, check_token() to validate them with timing-safe comparison, and record_decision() for atomic "first click wins" database updates. Followed G.U.I.D.E.: wrote requirements explaining why HMAC prevents forgery and why hmac.compare_digest() stops timing attacks, then built pure Python functions that keep the manager in control of every decision.
+Module 6 :Added two eval cases to scenarios.yaml for CI testing in replay mode (zero cost); followed G.U.I.D.E. workflow with requirements, plans, checkboxes, tests, and audit trail for traceability.
