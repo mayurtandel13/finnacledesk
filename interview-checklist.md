@@ -47,7 +47,7 @@ Module 3b :he agent can't ask about other employees' claims or exceed 4 AI calls
 Module 4 : he agent cannot make AI calls, read files, query databases, or check the system clock inside decide_claim(). This is enforced by passing all needed data as function arguments, making the function pure and testable.
 
 4. Module 1 :It send the empty text or rate code
-
+ 
 5.Module 1: It  call the gemini api key in the module to show the output.
 Module 3a :The tool's description goes to the model, listing all 9 fields  Yes - the model needs to know what data the tool returns to formulate useful answers. The asker_id never goes to the model
 
